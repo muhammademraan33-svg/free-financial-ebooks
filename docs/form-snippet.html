@@ -1,0 +1,97 @@
+<!--
+  Optional standalone embed for non-Next pages.
+  Match styles to globals.css tokens. Wire action to your ESP endpoint.
+-->
+<section class="signup-block" aria-labelledby="signup-title">
+  <style>
+    .signup-block {
+      --bg: #faf8f5;
+      --surface: #fff;
+      --text: #1a1a1a;
+      --muted: #5c5c5c;
+      --accent: #c45c26;
+      --accent-hover: #a84d1f;
+      --border: #e8e4de;
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      max-width: 28rem;
+    }
+    .signup-block h2 {
+      font-family: Lora, Georgia, serif;
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0 0 0.25rem;
+      color: var(--text);
+    }
+    .signup-block p.hint {
+      margin: 0 0 1rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .signup-block form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+    }
+    .signup-block .row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    @media (min-width: 480px) {
+      .signup-block .row {
+        flex-direction: row;
+      }
+    }
+    .signup-block input[type="email"] {
+      flex: 1;
+      min-height: 3rem;
+      padding: 0 1rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      font-size: 1rem;
+    }
+    .signup-block input:focus {
+      outline: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
+      border-color: var(--accent);
+    }
+    .signup-block button {
+      min-height: 3rem;
+      padding: 0 1.5rem;
+      border: none;
+      border-radius: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .signup-block button:hover {
+      background: var(--accent-hover);
+    }
+    .signup-block .fine {
+      margin: 0.75rem 0 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+  </style>
+
+  <form action="YOUR_ESP_ENDPOINT" method="post">
+    <h2 id="signup-title">Send me the free resources</h2>
+    <p class="hint">Enter your best email. We'll send your access link right away.</p>
+    <div class="row">
+      <label class="sr-only" for="email-embed">Email</label>
+      <input
+        id="email-embed"
+        type="email"
+        name="email"
+        placeholder="you@company.com"
+        required
+        autocomplete="email"
+      />
+      <button type="submit">Get instant access</button>
+    </div>
+    <p class="fine">We respect your inbox. One-click unsubscribe in every email.</p>
+  </form>
+</section>
